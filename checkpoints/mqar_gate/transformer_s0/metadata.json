@@ -129,14 +129,16 @@
     "data_seed": 0
   },
   "env": {
-    "python": "3.11.15",
+    "python": "3.11.17",
     "torch": "2.7.1+cu126",
     "cuda": "12.6",
-    "hostname": "instance-z032i32s",
-    "cuda_visible_devices": "0",
+    "hostname": "iconlab",
+    "cuda_visible_devices": "2",
     "fla": "0.6.0",
     "triton": "3.3.1",
-    "gpu": "NVIDIA L40",
+    "gpu": "NVIDIA L40S",
     "gpu_mem_gb": 44.4
-  }
+  },
+  "final_step": 5000,
+  "train_seconds": 744.4564690589905
 }

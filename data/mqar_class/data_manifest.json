@@ -1,0 +1,26 @@
+{
+  "val": {
+    "file": "val.jsonl",
+    "sha256": "bf089b4b4f82e70a1e21d5f55d2d641874839445ce413296e0fd503b2ee1ef1f",
+    "prompts": 500,
+    "queries_per_n": {
+      "4": 400,
+      "8": 800,
+      "16": 800,
+      "32": 800,
+      "64": 800
+    }
+  },
+  "test": {
+    "file": "test.jsonl",
+    "sha256": "793d354cb4baed6db07a3f8fb667f3e00e878c5f06955b80e599de5120a0bf15",
+    "prompts": 1250,
+    "queries_per_n": {
+      "4": 1000,
+      "8": 2000,
+      "16": 2000,
+      "32": 2000,
+      "64": 2000
+    }
+  }
+}

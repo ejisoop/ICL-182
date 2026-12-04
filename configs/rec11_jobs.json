@@ -1,0 +1,142 @@
+[
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 100,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 101,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 102,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 103,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 104,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 105,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 106,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 107,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 108,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 109,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 110,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 111,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 112,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 113,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 114,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 115,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 116,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 117,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 118,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V3_ew.yaml",
+  "group": "rec_V3_ew",
+  "arch": "hybrid_middle",
+  "seed": 119,
+  "eval": false
+ }
+]

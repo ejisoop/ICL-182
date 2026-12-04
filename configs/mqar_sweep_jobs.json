@@ -1,0 +1,6 @@
+[
+ {"config": "configs/mqar_tconv_gate.yaml", "group": "mqar_gate_tconv", "arch": "transformer", "seed": 0, "eval": false},
+ {"config": "configs/mqar_sweep_k16.yaml", "group": "mqar_sweep_k16", "arch": "pure", "seed": 0, "eval": false},
+ {"config": "configs/mqar_sweep_k8.yaml", "group": "mqar_sweep_k8", "arch": "pure", "seed": 0, "eval": false},
+ {"config": "configs/mqar_sweep_k32.yaml", "group": "mqar_sweep_k32", "arch": "pure", "seed": 0, "eval": false}
+]

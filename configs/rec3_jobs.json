@@ -1,0 +1,296 @@
+[
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 30,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 30,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 31,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 31,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 32,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 32,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 33,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 33,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 34,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 34,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 35,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 35,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 36,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 36,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 37,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 37,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 38,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 38,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 39,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 39,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 40,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 40,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 41,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 41,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 42,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 42,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 43,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 43,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 44,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 44,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/R_conv_k8_10k.yaml",
+  "group": "rec_R_conv_k8_10k",
+  "arch": "hybrid_middle",
+  "seed": 45,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G_conv_k8_10k_freeze.yaml",
+  "group": "rec_G_conv_k8_10k_freeze",
+  "arch": "hybrid_middle",
+  "seed": 45,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 18,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/G64_conv_k64_freeze.yaml",
+  "group": "rec_G64_conv_k64_freeze",
+  "arch": "hybrid_middle",
+  "seed": 19,
+  "eval": false
+ }
+]

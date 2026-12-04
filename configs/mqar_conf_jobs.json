@@ -1,0 +1,114 @@
+[
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 0,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 0,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 1,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 1,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 2,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 2,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 3,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 3,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 4,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 4,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 5,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 5,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 6,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 6,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "pure",
+  "seed": 7,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_conf_k8.yaml",
+  "group": "mqar_conf_k8",
+  "arch": "hybrid_middle",
+  "seed": 7,
+  "eval": true
+ }
+]

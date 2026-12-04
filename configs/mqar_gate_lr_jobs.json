@@ -1,0 +1,4 @@
+[
+ {"config": "configs/mqar_gate_lr3e4.yaml", "group": "mqar_gate_lr3e4", "arch": "transformer", "seed": 0, "eval": false},
+ {"config": "configs/mqar_gate_lr1e4.yaml", "group": "mqar_gate_lr1e4", "arch": "transformer", "seed": 0, "eval": false}
+]

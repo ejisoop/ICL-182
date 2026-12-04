@@ -1,0 +1,8 @@
+# Transformer diagnostic (plan §16): attention with a GDN-style short causal conv (size 4) on q/k/v.
+inherit: mqar_gate.yaml
+model:
+  attn_conv_size: 4
+train:
+  steps: 2000
+  mqar_abort_at_chance_step: null
+  eval_interval: 500

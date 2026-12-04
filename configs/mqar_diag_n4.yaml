@@ -1,0 +1,9 @@
+# Transformer diagnostic (plan §16): unchanged transformer trained on N = 4 only (short contexts).
+inherit: mqar_gate.yaml
+data:
+  n_choices: [4]
+  n_query: 4
+train:
+  steps: 2000
+  mqar_abort_at_chance_step: null
+  eval_interval: 500

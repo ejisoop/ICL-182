@@ -1,0 +1,14 @@
+[
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "pure", "seed": 0},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_middle", "seed": 0},
+ {"config": "configs/mqar_32.yaml", "group": "mqar_pilot32", "arch": "pure", "seed": 0},
+ {"config": "configs/mqar_32.yaml", "group": "mqar_pilot32", "arch": "hybrid_middle", "seed": 0},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "pure", "seed": 1},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_middle", "seed": 1},
+ {"config": "configs/mqar_32.yaml", "group": "mqar_pilot32", "arch": "pure", "seed": 1},
+ {"config": "configs/mqar_32.yaml", "group": "mqar_pilot32", "arch": "hybrid_middle", "seed": 1},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_early", "seed": 0},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_late", "seed": 0},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_early", "seed": 1},
+ {"config": "configs/mqar.yaml", "group": "mqar_pilot64", "arch": "hybrid_late", "seed": 1}
+]

@@ -1,0 +1,4 @@
+# §20: hybrid_middle at GDN key width 8 with the short causal conv (size 4, SiLU) on its attention q/k/v; else = §19.
+inherit: mqar_conf_k8.yaml
+model:
+  attn_conv_size: 4

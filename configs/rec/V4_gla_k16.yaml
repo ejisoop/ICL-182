@@ -1,0 +1,5 @@
+# §30: recurrent mixer = GLA (additive gated linear attention, no delta rule), key width 16 (fla kernel minimum)
+inherit: base.yaml
+model:
+  recurrent_mixer: gla
+  gdn_head_dim: 16

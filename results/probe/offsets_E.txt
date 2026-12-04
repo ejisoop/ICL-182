@@ -1,0 +1,10 @@
+rec_E_conv2_k8 hybrid_middle_s20 
+  h0: top1 offsets +13:0.01, -359:0.01, -263:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00
+  h1: top1 offsets +1:1.00 | mass@key+0..3 0.00 0.89 0.00 0.00
+  h2: top1 offsets +21:0.01, +1:0.01, -143:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00
+  h3: top1 offsets -131:0.01, +113:0.01, +41:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00
+rec_E_conv2_k8 hybrid_middle_s28 
+  h0: top1 offsets +89:0.01, +70:0.01, -70:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00
+  h1: top1 offsets +1:1.00 | mass@key+0..3 0.00 0.90 0.00 0.00
+  h2: top1 offsets -14:0.01, -50:0.01, -82:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00
+  h3: top1 offsets +38:0.01, +10:0.01, -158:0.01 | mass@key+0..3 0.00 0.00 0.00 0.00

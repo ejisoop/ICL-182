@@ -1,0 +1,31 @@
+{
+  "width": 16,
+  "diffs": {
+    "0": {
+      "d128": 1.75,
+      "d256": 5.049999999999997,
+      "eligible": true
+    },
+    "1": {
+      "d128": -10.700000000000003,
+      "d256": -20.099999999999994,
+      "eligible": true
+    },
+    "2": {
+      "d128": 12.700000000000003,
+      "d256": 20.050000000000004,
+      "eligible": true
+    }
+  },
+  "hits": {
+    "128": [
+      2
+    ],
+    "256": [
+      2
+    ]
+  },
+  "r1_failed": [],
+  "missing": [],
+  "verdict": "INCONCLUSIVE: threshold met in some but not all seeds; propose more seeds"
+}

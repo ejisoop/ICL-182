@@ -1,0 +1,4 @@
+# §30 stage 2: recurrent mixer frozen for the first 2k of 5k steps (as G64 in §24)
+inherit: V4_gla_k16.yaml
+train:
+  freeze_gdn_steps: 2000

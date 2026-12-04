@@ -1,0 +1,5 @@
+# §25 V1: mirror intervention, attention mixer frozen for the first 1000 steps (k8, conv-4, 5k steps)
+inherit: base.yaml
+train:
+  freeze_attn_steps: 1000
+  steps: 6000   # attention gets the same 5000 trainable steps as A

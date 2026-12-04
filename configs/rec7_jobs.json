@@ -1,0 +1,37 @@
+[
+ {
+  "config": "configs/rec/V9_k64_gdn_off.yaml",
+  "group": "rec_V9_k64_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V9_k64_gdn_off.yaml",
+  "group": "rec_V9_k64_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V9_k64_gdn_off.yaml",
+  "group": "rec_V9_k64_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V9_k64_gdn_off.yaml",
+  "group": "rec_V9_k64_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V9_k64_gdn_off.yaml",
+  "group": "rec_V9_k64_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ }
+]

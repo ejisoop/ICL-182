@@ -1,0 +1,44 @@
+[
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "pure",
+  "seed": 0,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "hybrid_middle",
+  "seed": 0,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "pure",
+  "seed": 1,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "hybrid_middle",
+  "seed": 1,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "pure",
+  "seed": 2,
+  "eval": true
+ },
+ {
+  "config": "configs/mqar_sweep_k16.yaml",
+  "group": "mqar_cmp_k16",
+  "arch": "hybrid_middle",
+  "seed": 2,
+  "eval": true
+ }
+]

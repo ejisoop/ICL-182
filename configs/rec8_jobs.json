@@ -1,0 +1,114 @@
+[
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_deltanet_k8.yaml",
+  "group": "rec_V4_deltanet_k8",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V4_gla_k16.yaml",
+  "group": "rec_V4_gla_k16",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ }
+]

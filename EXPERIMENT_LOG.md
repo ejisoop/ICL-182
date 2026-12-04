@@ -276,3 +276,245 @@ Chronological log of what was actually done. All times are server local (2026-11
   The fixed test file was never transferred or evaluated.
   `scripts/analyze_mqar.py` was checked against synthetic per-query CSVs for the full pilot and produced the compact curve from the actual validation logs.
 - 19:01: Deleted the dedicated L40 instance after verifying the local copies, with the user's approval.
+
+## Phase 12 - §12 MQAR pilot on the lab server (2026-11-24)
+
+- The user asked to stop all other work (the two-clue replication on `main`) and run this branch's experiment. Running the unexecuted §12 pre-registration as written: transformer gate, then pure gate, then the 14-run pilot.
+- Set up as a git worktree (`../icl2-mqar`) so the uncommitted two-clue work on `main` is untouched. The `.venv` is shared by symlink.
+  - Full test suite on CPU: 61 passed, 14 CUDA skips.
+  - Data hashes match `data/mqar/data_manifest.json`.
+- Moved the Thunder gate directory (stopped at step 100, no checkpoint) to `checkpoints/_aborted/mqar_gate_thunder_stopped_20261123/`, so the gate starts from a fresh directory.
+- Lab-server rules apply: at most 1 GPU (the user's current limit), 4 G/128-task scopes, headroom checks, `num_workers = 0`, one BLAS thread.
+- First gate launch went to GPU 2, which the user had asked to keep free.
+  - Stopped it after ~600 steps (archived in `_aborted/mqar_gate_gpu2_restart_20261124`). Measured on this server: 1.5 GB RSS, 0.15 s/step, answer loss 3.45 at step 600, already below ln 64 = 4.16.
+  - Added `--gpus` (allowlist) to `run_experiments.py`.
+- The user then approved GPU 2, but another user took it before relaunch, and no GPU was idle. The scheduler now waits with `--max-gpus 1` and takes the first idle GPU (it does not stack on other users' GPUs; the job needs ~12 GB).
+- 16:21–16:34: the third gate launch ran to completion on GPU 2 (rc = 0, 744 s, 0.15 s/step). The two earlier launches (15:08, 15:13) were shed by the scheduler when `eric-headroom` failed ~30 s after launch; the cause was not captured. The train log contains duplicate early rows from those starts.
+- **§12 transformer gate: FAILED.** Step-5,000 validation accuracy at N = 16 was 13.9% (requirement ≥ 90%).
+  - Trajectory (validation %, N = 4/8/16/32/256): step 1k 27/14/8/5/2 → 3k 49/29/9/5/3 → 5k 51/35/14/9/2.
+  - Training answer loss 3.37 → 2.97, so not stuck at chance (ln 64 = 4.16), and the chance abort did not fire. Still only 51% even at N = 4.
+- Per §12.2, stopped before running anything else. GPU released.
+- Existing evidence for diagnosis: the 400-step `hybrid_middle` sizing run (same 8-layer, d = 256 setup, seed 99) reached 99.5% at N = 16, 95% at N = 32, 78% at N = 64 and 48% at N = 128. The task, masking and pipeline therefore work. The failure is specific to the all-attention control under this optimiser and schedule (lr 1e-3, 1k warmup). It matches the compact §13 transformer failure (11% at N = 16).
+
+**2026-11-24 19:14 → 2026-11-25 02:50 — LR diagnostic (§14) lost to a silent CPU fallback.** Both runs (lr 3e-4, then 1e-4) launched on GPU 6 at 19:14/19:14:51 and were OOM-killed by their 4G scope cap ~12 s later (rc=137). Their logs show `Triton is not supported on current platform, roll back to CPU` and `no accelerator is found`: CUDA was not visible to the process at that moment, `train.py` silently fell back to CPU and exceeded the cap. A CUDA check at 02:50 on GPUs 5 and 6 succeeded, so the cause was transient. The two 30 s "sheds" of the gate at 15:09/15:14 were probably the same failure. My completion monitor's `pgrep -f` pattern matched its own command line, so it never reported the scheduler exit; ~7.5 h idle. Fixes: `train.py` now raises if CUDA is requested but unavailable; dead run dirs removed (no steps were trained); scheduler relaunched 02:5x, waiting for an idle GPU (all 7 occupied by other users at relaunch); watcher keyed on the scheduler PID.
+
+**2026-11-25 03:54–04:26 — §14 LR diagnostic: both FAIL.** Transformer seed 0, 5k steps, GPU 3. Validation accuracy at step 5000 (N4/N8/N16/N32/N64/N128/N256, %): lr 3e-4: 51.8/33.6/12.8/8.9/5.2/4.1/2.1; lr 1e-4: 53.0/35.6/13.9/8.7/5.9/4.5/2.4 (gate: N16 >= 90%). Both are essentially identical to the lr 1e-3 gate run (51/35.3/13.9/...), and all three trajectories plateau at ~50% N4 / ~35% N8 from step ~3k. A tenfold LR range does not move the plateau, so the transformer failure is not an LR problem. Per §14 ("if neither passes: report and stop unless the user decides otherwise") the pilot is not launched. GPU released (no eric GPU jobs running). Attention code (`src/models/common.py`: RoPE, SDPA is_causal) looks standard on a first read; root cause not yet diagnosed.
+
+**2026-11-25 ~04:45 — §15: user chose to drop the transformer control and proceed.** Logged as deviation §15 in IMPLEMENTATION_PLAN. `scripts/mqar_chain.sh` runs the pure gate (`configs/mqar_pure_gate_jobs.json`) and, only if it passes (val N8 ≥ 90% at step 5000), the 12-run pilot (`configs/mqar_pilot_jobs.json`; pure & hybrid_middle in both arms first, then early/late). One GPU, two jobs at a time. Scope cap raised from 4G to 6G (operational: GDN/Triton compile headroom; the cap only limits runaway jobs). Log: `logs/chain_mqar_pilot.log`.
+
+**2026-11-25 04:28–04:48 — pure gate PASS.** pure, head width 64, seed 0, GPU 5. Validation at step 5000: N4–N128 100.0%, N256 98.25% (gate: N8 ≥ 90%). Pure GDN (64-dim heads) is already near ceiling at the highest tested load after 5k steps, so R3 (load too low → Arm B primary) is likely in the pilot. Pilot launched 04:48 on GPU 5 (pilot64 pure s0 + hybrid_middle s0 first).
+
+**2026-11-25 04:50–04:56 — GPU mapping bug found and fixed; transformer diagnosis started (plan §16).**
+- **Bug:** the scheduler set `CUDA_VISIBLE_DEVICES=<nvidia-smi index>` without `CUDA_DEVICE_ORDER=PCI_BUS_ID`. CUDA's default (FASTEST_FIRST) enumeration need not match nvidia-smi's, so jobs could land on a different physical GPU than logged. Observed: pilot64 `hybrid_middle_s0` logged "GPU 5" but ran on physical GPU 6 (another user's, 43.8/46 GB used) while `pure_s0` correctly ran on GPU 5, so eric briefly used 2 GPUs against the user's one-GPU instruction. Likely also the cause of the 19:14 CPU-fallback failure (job mapped to a full/unavailable device). Earlier runs' logged GPU indices (all experiments on both branches) are therefore not reliable records of the physical GPU.
+- **Fix:** `CUDA_DEVICE_ORDER="PCI_BUS_ID"` added to the job env in `scripts/run_experiments.py` (this branch and main); verified index→UUID mapping for GPUs 5 and 6. Chain/scheduler stopped (PIDs 211965, 1850809), misplaced hybrid_middle_s0 killed (PID 1904569, ~step 1000, no checkpoint used) and archived to `checkpoints/_aborted/pilot64_hybrid_middle_s0_wronggpu_20261125`; pilot scheduler restarted 04:53 with `--gpus 5`; hybrid_middle_s0 restarted from scratch on physical GPU 5 (verified by UUID). pure_s0 continued undisturbed (its eval runs in its own shell).
+- **Transformer diagnosis §16:** D2 (N=4 only) running on GPU 5 since 04:55. D1 (attention + short conv) OOM'd at first launch on the crowded GPU (no steps); rerun queued after D2.
+
+**2026-11-25 05:00–05:15 — transformer diagnosis (§16) result.** `scripts/diag_transformer.py`, N=4 only, batch 64, lr 1e-3, GPU 5 (raw output `logs/diag_transformer_ablations.txt`).
+- D2 (full training code, N=4 only, 2k steps): val N4 51%. An 8-layer transformer cannot solve 4 key-value pairs, so the failure is not about long contexts.
+- Ablations at 1.5k steps, val N4: base 48%, fp32 49%, no RoPE 52%, hand-written attention 49%, 2 layers 53%; pure GDN 99.2%. Not precision, RoPE, the SDPA kernel or depth.
+- Per-query accuracy (queries 1–4 of a prompt that queries all 4 keys): base [26, 34, 48, 86]% at 1.5k and [26, 36, 51, 98]% at 6k steps = 1/4, 1/3, 1/2, 1: the transformer answers by **elimination** (pick a bound value not yet given as an answer) and never learns key matching. The same strategy predicts the gate's N8 35% (H8/8 = 34%). Base run to 6k steps does not escape this plateau.
+- **Attention + GDN-style short causal conv (size 4) on q/k/v: 99.6% at 500 steps, 100% at 1.5k**, all query positions. The missing piece is the previous-token step of the induction circuit, which the conv supplies (GDN layers have the same conv).
+- Conclusion: no coding bug; the plain transformer gets stuck in an elimination shortcut under this recipe. A transformer with short conv is a working attention control. Using it in the pilot is a design change awaiting the user's decision. The full-mix conv gate needs ~21 GB of GPU memory, which does not fit beside the two pilot jobs on GPU 5 right now.
+
+**2026-11-25 05:14 — §17 conv-transformer control set up.** User chose "add conv-transformer". Pilot scheduler (PID 2317486) stopped; running jobs (pilot64 pure_s0, hybrid_middle_s0) continue. `scripts/mqar_chain2.sh` (PID 4092251) waits for the next free slot on GPU 5 for the conv-transformer gate, then resumes the pilot with `configs/mqar_pilot_jobs_tconv.json` (pilot + transformer s0/s1 conv) if it passes, else `configs/mqar_pilot_jobs.json`. pure_s0's test eval is run by a separate watcher with CUDA_DEVICE_ORDER=PCI_BUS_ID once its training ends.
+
+**2026-11-25 05:25–05:35 — pivot to §18 (user: "yeah pivot so ur rec").** Stopped chain2 (4092251) and its scheduler (4092254), killed pilot64 pure_s0 (1851052, ~4.5k/20k steps) and hybrid_middle_s0 (2322748, ~3k/20k) without test evaluation; partial checkpoints left in place, unused. Verified fla GDN forward/backward at key head widths 32/16/8. §18 pre-registered (width rule and step-2 decision rules fixed before any run). `scripts/mqar_sweep_chain.sh` launched 05:34 (log `logs/sweep_chain.log`): conv-transformer gate (24 GB) and sweep k16 on physical GPU 5 (verified by UUID); k8 and k32 queued; step 2 launches automatically from the width rule.
+
+**2026-11-25 05:34–07:07 — §18 step 1 results (validation, step 5000, %; N4/8/16/32/64/128/256).**
+- conv-transformer gate (§17): 100/100/100/100/100/100/100 → **PASS** (99.4% at N16 already at step 1000). The positive control works.
+- pure k32: 100/100/100/100/100/99.2/93.8 → not eligible (N256 ≥ 90% of N8).
+- pure k16: 100/100/100/100/99.1/93.8/76.4 → eligible. Still rising at 5k (N256: 42→58→68→76 at 2k–5k), so part of its deficit may be training time, not capacity.
+- pure k8: 100/100/98.5/95.8/78.0/48.2/21.8 → eligible; flat from 4k (a capacity ceiling).
+- Width rule → **k16** (largest eligible). Step 2 (pure vs hybrid_middle, seeds 0–2, k16, test eval) launched 07:07 on GPU 5. Note for interpretation: at k16, pure's validation headroom is ~6 pp at N128 and ~24 pp at N256, so the 10-pp threshold is practically reachable only at N256.
+
+**2026-11-25 07:07–08:40 — §18 step 2 result: INCONCLUSIVE (pre-registered rule).** pure vs hybrid_middle, GDN key width 16, seeds 0–2, 5k steps, fixed test set (`results/mqar_cmp_k16/summary.md`, `load_curves.png`, raw CSVs in `results/raw_mqar_cmp_k16/`). All 6 runs pass R1 (100% at N8). Test accuracy at N256: pure 64.8 / 75.8 / 52.6, hybrid 69.8 / 55.8 / 72.7 (seeds 0/1/2). hybrid − pure at N128: +1.8 / −10.7 / +12.7 pp; at N256: +5.0 / −20.1 / +20.1 pp (mean +1.7). Threshold met only in seed 2, and seed 1 shows the opposite sign of the same size. Descriptively: no consistent hybrid advantage; the difference between seeds (≈ ±20 pp at N256, within each architecture) is far larger than any architecture effect. Pre-registered consequence: propose more seeds; nothing further launched. GPU released.
+
+**2026-11-25 ~08:58 — §19 confirmatory run queued.** User: deadline no longer binding; up to 2 GPUs allowed. §19 pre-registered (width 8, 8 seeds, 10k steps, N128 primary with t-CI + sign-flip). Scheduler: `configs/mqar_conf_jobs.json`, `--max-gpus 2 --jobs-per-gpu 3 --max-jobs 6`, log `logs/sched_mqar_conf.log`. At launch no GPU was idle, so the scheduler waits.
+
+### 2026-11-25 20:55 — §19 confirmatory run started
+First three jobs (pure s0, hybrid_middle s0, pure s1) launched on GPU 2 (UUID GPU-30fb9086, verified by UUID; only eric's processes on that card, ~11 GB each). Throughput with 3 stacked: ~0.44 s/step, i.e. ~75 min per 10k-step run. eric-headroom OK (5.3G, 240 tasks). The scheduler adds a second GPU only if one becomes idle (≥14 GB free, no other users). Estimated ~7.5 h on one GPU, ~4 h if a second GPU frees up.
+
+### 2026-11-26 01:22 — §19 result: NO RESCUE (pre-registered rule)
+All 16 runs finished rc=0 (GPU 2 and GPU 4; the scheduler only picked GPU 4 while it had no other users' processes; max 2 distinct GPUs). Readout: `results/mqar_conf_k8/summary.md`, figure `conf_k8.png`.
+- R1: no failures; all 8 seed pairs used.
+- Primary, hybrid − pure at N128 (test): mean −17.7 pp, 95% t-CI [−44.4, +9.0], sign-flip p = 0.164. CI upper < 10 → **NO RESCUE**. N256: −13.2 [−34.3, +7.9], p = 0.19; N64: −13.4 [−32.4, +5.6], p = 0.18.
+- Per-seed N128 differences: −49.5, −11.5, +5.4, +12.6, −62.5, +27.2, −41.7, −21.6. The hybrid is bimodal: seeds 0, 4, 6 stall near 25–33% at N128 while the others reach 61–84%. Pure ranges from 56–89%.
+- Caveat (pre-registered flag): 15/16 runs changed by more than 5 pp in validation N128 between 5k and 10k steps (pure +14 to +19, hybrid +3 to +14). The runs are not converged. The verdict holds for a 10k-step budget, not necessarily for the asymptote. Pure improved faster in the second half, so longer training is not expected to reverse the sign, but this was not tested.
+- Conv-transformer control (§17 gate checkpoint, test set): 100.0% at every N from 4 to 256. The task is solvable, so the "no rescue" is not a task artefact.
+
+### 2026-11-26 ~03:00 — §21 (exploratory, post hoc): the §19 hybrid's attention layer is dormant
+`scripts/probe_attention.py` on the 16 §19 checkpoints (256 fresh prompts per N, seed stream 999, not the test set) → `results/probe/probe_k8_plain.csv`.
+- Zeroing the attention layer's output changes hybrid accuracy by ≤ 3.5 pp at N32 and N128 in 7/8 seeds (seed 4: −19.5 pp at N32, −6.3 at N128).
+- Attention from each '->' to the bound value token is near uniform (N128: ~0.005 per head vs 1/T ≈ 0.002; top-1 = bound value in ≤ 5% of queries, every head, every seed). No retrieval head formed in any seed.
+- Control: zeroing the pure model's layer-4 GDN mixer costs 0–22 pp at N128 (seed 4: 87.9 → 65.6), so a middle layer is used when it is a GDN.
+- Reading: the plain hybrid behaves as a 7-GDN-layer model; its single attention layer is never recruited. That explains NO RESCUE more directly than "attention does not help", and makes §20 (conv on that layer) the key test of whether recruitment can be made to happen.
+
+### 2026-11-26 ~03:45 — §20 partial; §22 pre-registered and queued
+§20 validation at 5k steps (seeds 0–5): seeds 3 and 2 reached ≈ 100% at N256 (seed 3 by step 1k; seed 2 jumped between 2k and 4k), seeds 0, 1, 4, 5 look GDN-like (N128 28–75%). This motivated §22 (recruitment probability vs GDN width, load mix, conv), pre-registered before any §22 run. Scheduler PID 257864 (`logs/sched_rec.log`), 40 runs × 5k steps, validation only. It shares GPUs 2/6 with the §20 scheduler; per-GPU load counts all of eric's jobs, so ≤ 3 jobs per GPU and ≤ 2 GPUs in total.
+
+### 2026-11-26 04:18–04:24 — GPU OOM in 4 §20 jobs (my error: two schedulers raced)
+When §20's first wave moved into test evaluation, the §22 scheduler launched onto the same GPUs, and the §20 scheduler launched seed 6 at the same moment. Each scheduler saw free memory before the other's new job had allocated. Result: §20 seeds 1, 2, 4 trained to 10k (final.pt is fine) but their test evals OOMed; seed 6 OOMed at startup. No §22 job failed (9/9 rc=0 so far). Fix: §22 scheduler stopped (its running jobs continue); `scripts/rec_chain.sh` waits for ≥ 20 GB free, reruns the 3 evals, then starts ONE scheduler for §20 seed 6 + the remaining §22 jobs with `--min-free-mib 20000` (bigN jobs peak at ~16.5 GB). §20's pre-registered analysis waits for all 8 seeds.
+
+### 2026-11-26 ~11:40 — §20 and §22 results; mechanism; §23 launched
+**§20 (pre-registered, test set):** conv-4 hybrid − pure at N128: mean +8.7 pp, 95% t-CI [−16.7, +34.2], sign-flip p = 0.44 → **INCONCLUSIVE**. N256: +23.3 [−10.7, +57.3], p = 0.14. The outcome is bimodal: seeds 2, 3, 4, 6 reach 100.0% at every N up to 256; seeds 0, 1, 5, 7 are GDN-like (N128 34–93%). A paired mean is a poor summary of an all-or-nothing outcome; this is reported, not used to change the verdict.
+**Recruitment (§21 probe, attention-zeroing drop at N128 ≥ 20 pp):** §19 plain 0/8; §20 conv 4/8 (same seeds and data as §19; Fisher one-sided p = 0.038, exploratory). Recruited runs lose 90–99 pp when attention is zeroed: the attention layer does all of the retrieval.
+**§22 (pre-registered):** A conv k8 4/10, B conv k64 0/10, C conv k8 N≥64 0/10, D plain k8 N≥64 0/10. B < A Fisher p = 0.043, Holm 0.13 → not shown. C and D never left chance (training only on N ≥ 64 is unlearnable in 5k steps), so those contrasts are floor-limited. In B the GDN alone reaches N128 ≥ 90% by step 1–2k; recruited A runs reach it at 2–3.5k.
+**Mechanism (exploratory, `scripts/probe_offsets.py`):** in all 7 fully recruited conv-4 runs checked, the retrieval heads put 81–98% of their mass on offset +2 (';') or +3 (next 'M') from the bound key: the positions whose size-4 conv window spans both key and value. One partial recruit (§22-A s18, drop 55 pp) attends to the value token (+1) with mass 0.26. Not recruited: no structure.
+§23 pre-registered (conv-2 offset prediction; dose-response over key width), scheduler PID 2128110, `logs/sched_rec2.log`.
+
+### 2026-11-26 ~15:30 — §23 results (pre-registered)
+**E, conv size 2 (mechanism prediction): SUPPORTED.** 2/10 runs recruited (s20, s28: 100.0% at N128 and N256; attention-zeroing drop 98.6 and 98.3 pp; both reached N128 ≥ 90% by step 1.5k). Each has exactly one retrieval head, and it sits at offset **+1** (the value token, the only position whose size-2 conv window holds key and value), with mass 0.89 and 0.90. No head at +2 or +3. With conv size 4, heads sat at +2/+3 (7/7 runs). Output `results/probe/offsets_E.txt`.
+**F, dose-response: SUPPORTED.** Recruited vs GDN key width: 8 → 4/10 (§22 A), 16 → 0/10, 32 → 0/10, 64 → 0/10 (§22 B). Cochran–Armitage z = −2.83, one-sided p = 0.0023. Caveats: the trend rests entirely on width 8 vs the rest (exact Fisher 4/10 vs 0/30, one-sided p ≈ 0.002); width-8 seeds (10–19) differ from width-16/32 seeds (20–29). Width 16 is not explained by "the GDN wins the race": its GDN reaches N128 ≥ 90% only at 3.5–4.5k (later than the recruited width-8 runs at 1.5–3.5k), yet 0/10 recruited. Even a partly competent recurrent path suppresses recruitment.
+
+## 2026-11-27 04:45 PST: §24 readout; §25/§26 launched
+- §24 (pre-registered): P2 SUPPORTED. G 16/16 vs R 7/16; discordant 9:0; McNemar p = 0.0020, Holm 0.0039.
+- §24 P3 NOT SHOWN: G64 1/10 vs B 0/10, p = 0.50. The head start does not overcome a k64 GDN.
+- R recruitment at 10k: 44% [23, 67]. G recruited during the freeze in 13/16 runs.
+- Compute audit at the user's request ("cheap runs first ... we dont want to waste gpu hours"):
+  - the agenda was cut from about 105 to 41 runs for this tier;
+  - see `reports/RESEARCH_AGENDA.md` §4.
+- Added `train.freeze_attn_steps` and `train.snapshot_steps`. GPU check: attention unchanged (7 tensors) and GDN changed (91 tensors) after 3 steps.
+- Zero-GPU check: validation N128 accuracy predicts recruitment weakly (k8, n = 28): AUC 0.64 at 1k steps, 0.83 at 3k.
+- 04:38: the §25 (V1, 25 runs) and §26 (V2 swap, 16 runs) scheduler started (`logs/sched_rec4.log`).
+
+## 2026-11-27 13:00 PST: §25/§26 readout; §27 queued
+- §25 Q1 SUPPORTED: attention freeze 0/1k/2k → 4/10, 1/10, 0/10; trend p = 0.0082, Holm 0.016.
+- §25 Q2 SUPPORTED: GDN frozen at init for the whole run → 5/5 vs 4/10; p = 0.042.
+- §26 reruns do not reproduce (3/4): the outcome flips under GPU floating-point nondeterminism, with losses differing by about 1e-5 at step 50. The init/data swap is MIXED.
+- §26 early mass@+2/+3 AUC: 0.61 at 1k steps, 0.82 at 2k, 0.96 at 3k (exploratory; 2 positives).
+- Probe bug fixed in `analyze_rec4.py`: `g.drop` resolved to the DataFrame method; it now uses `g["drop"]`.
+- Queued §27: 8 reruns each of seeds 13 and 12, testing per-seed propensity.
+- 14:12 PST: user asked to use one GPU for now. Stopped the §27 scheduler and the two newest jobs on GPU 4 (r2 reruns, about 3 min in; partial dirs removed). Restarted with --max-gpus 1 --gpus 5, which runs 2 at a time. §27 is now expected around 18:30.
+- 23:45 PST: the §27 scheduler sat idle 16:20–23:40. It was pinned to GPU 5 and other users took that GPU over, and the pin kept it from moving. Restarted with --max-gpus 1 and no pin, so it takes any one idle GPU. 4/16 reruns done.
+- 01:45 PST 11-28: §27 r2 reruns OOM-crashed at 00:47. Another user filled GPU 3 right after launch. Added scripts/rec5_finish.sh, which retries missed jobs (at most 2 passes, headroom-checked, 1 GPU), then probes and runs scripts/analyze_rec5.py.
+
+## 2026-11-28 05:10 PST: §27 readout
+- Seed 13: 8/8 reruns recruited. Seed 12: 0/8. Pre-registered Fisher p = 0.0002.
+- Reruns are partly bit-identical. Distinct trajectories: 6/6 vs 0/3, p = 0.012. Logged as a deviation.
+- Conclusion: seeds carry a strong propensity, and nondeterminism flips only borderline seeds (seed 11).
+- The pooled early-prediction AUC (0.93 at 1k steps) is confounded by seed identity and duplicates; treated as not informative.
+
+## 2026-11-28 06:35 PST: progress report; queue on one GPU
+- Progress report: `reports/PROGRESS_REPORT_2026-11-28.md`; figure `results/recruitment/race.png`.
+- Queue, chained so only one GPU and one scheduler are ever in use:
+  1. §28 (two attention layers, 10 runs), running since 05:18;
+  2. §29 (k64 GDN never trained, 5 runs);
+  3. §30 stage 1 (DeltaNet k8 + GLA k16, 16 runs).
+  Each step has an automatic retry (at most 2–3 passes, headroom-checked), probe and summary.
+- Code:
+  - arch `multi_<i>_<j>`;
+  - `model.recurrent_mixer` ∈ {gdn, deltanet, gla, mamba2}, where mamba2 needs `mamba_ssm`, which is not installed;
+  - the probe records per-layer ablations for multi-attention models.
+- GPU smoke test (on GPU 2, already ours): DeltaNet k8 OK. GLA needs a key width ≥ 16. Mamba2 falls back to a pure-PyTorch path and runs out of memory.
+
+## 2026-11-28 09:10 PST: §28 result (two attention layers)
+- 10/10 runs finished (rc=0) on one GPU, 05:18–09:07. Probed with per-layer ablations.
+- **R1 NOT SUPPORTED:** multi_4_6 recruited 4/10 vs A 4/10; one-sided Fisher p = 0.68 (independent-race prediction 64%).
+- Each recruited run uses exactly one layer: L4 in 1 run, L6 in 3, with 0 redundant. Winner-take-all holds among attention layers too.
+- The recruiting seeds overlap A's in 3 of 4 (outcome agrees for 8/10 seeds).
+- §29 (k64 with the GDN never trained) starts automatically via `rec7_after6.sh`.
+
+## 2026-11-28 14:03 PST: §29 result (k64 GDN never trained)
+- Runs: 5/5 finished (rc=0), 12:17–14:25. They waited about 3 h (09:09–12:17) for an idle GPU.
+- **S1 SUPPORTED:** k64 GDN-off recruited 1/5 vs k8 GDN-off 5/5; one-sided Fisher p = 0.024.
+- Exploratory: with attention zeroed, k64 GDN-off still reaches 63–87% at N128 in the 4 non-recruited runs, vs ≤ 2% for k8 GDN-off.
+  - The network learns to read and write a frozen random wide delta-rule memory, so it remains a competitor.
+  - This resolves the claim-6 puzzle.
+- §30 (DeltaNet k8, GLA k16; 16 runs) launched 14:03 on GPU 2 via `rec8_after7.sh`.
+
+## 2026-11-28 18:55 PST: §30 stage 1 result; stage 2 launched
+- 16/16 runs rc=0 (14:03–18:50). DeltaNet k8 recruited 0/8, GLA k16 0/8; all runs bimodal (drops ≤ 1 pp).
+- Full-model N128 accuracy: GLA 0.89–0.97; DeltaNet 0.33–0.57.
+  - DeltaNet is weaker than GDN k8 yet never recruits. Under a pure race this is a challenge; recorded in the plan.
+- Per the gate, both mixers go to stage 2. Pre-registered in the plan before launch: 2k-step freeze, 16 runs, `configs/rec9_jobs.json`.
+- Launched `scripts/rec9_stage2.sh`: one GPU, headroom-checked, 3 passes max. Its analysis code was dry-tested on the stage-1 CSV.
+
+## 2026-11-29 ~00:30 PST: §30 stage 2 result (logged 2026-12-01; the session was idle in between)
+- 16/16 runs finished. One run needed the pass-2 retry. The probe returned rc=0.
+- GLA k16, freeze vs no freeze: 8/8 vs 0/8; McNemar p = 0.0039, Holm 0.0078. **SUPPORTED.**
+- DeltaNet k8, freeze vs no freeze: 0/8 vs 0/8; p = 1. **NOT SUPPORTED.** Attention fails to form even during the freeze, against the pre-registered race prediction.
+
+## 2026-12-01 ~18:30 PST: DeltaNet diagnostic, and §31 pre-registered
+- Init diagnostic (exploratory): DeltaNet's output is about 7× larger than GDN's or GLA's (it has no output gate), and the gradient reaching attention is about 5–8× smaller. Table in plan §31.
+- Code: `recurrent_out_scale` (default 1.0) is applied after LayerStackLM's global init.
+  - A first attempt scaled it inside the DeltaNet constructor, where the global init silently overwrote it. Caught by the diagnostic before any run.
+- §31 is 16 runs on one GPU.
+
+## 2026-12-01 22:45 PST: §31 result
+- 16/16 runs rc=0 (18:00–22:30) on one GPU. The probe returned rc=0, and the GPU is released.
+- U1 3/8 vs 0/8, p = 0.125 (Holm 0.25): NOT SUPPORTED. U2 0/8 vs 0/8: NOT SUPPORTED.
+- DeltaNet remains a counterexample to the race account; output scale at most contributes partly.
+- Design lesson: the no-freeze arm should have been conditional on U1, which would have saved about 1.2 GPU-hours. Future arms that only matter if a primary test holds will be gated.
+- Nothing is queued. Further DeltaNet work waits for user review.
+
+## 2026-12-01 ~23:15 PST: §32 clean early-warning test launched (user: "go ahead")
+- Pre-registered in plan §32 before launch: 20 fresh seeds (100–119), config A plus snapshots.
+  - Primary: `mass23` AUC at step 2000. Secondary: step 1000. Holm.
+- Config verified identical to `A_conv_k8.yaml` apart from `snapshot_steps`.
+- `scripts/analyze_rec11.py` dry-run on the §26 data reproduces the §26 AUCs (0.61 / 0.82 / 0.96 at 1k / 2k / 3k).
+- `scripts/rec11_chain.sh`: one GPU, headroom-checked, ≤ 3 passes. Then the final probe, the snapshot probe and the analysis.
+
+## 2026-12-02 05:20 PST: §32 result
+- 20/20 runs rc=0 (22:58–05:15) on one GPU. Probes rc=0.
+- **E1 and E2 NOT SUPPORTED** (`mass23` AUC 0.64 at 2k, 0.68 at 1k). Recruited 8/20.
+- Found: 4/8 recruited runs attend at +1 (the value token), not +2/+3. `mass23` misses them, so claim 3 is corrected to "+1..+3 under conv-4".
+- Exploratory (post hoc): mass over +1..+3 gives AUC 0.77 at 2k. There are no false alarms at any step, but onset varies from < 1k to > 3k steps.
+- Code: `probe_snapshots.py --offsets` (default 2 3, so earlier results are unchanged). Extra GPU use: one offset probe and one snapshot re-probe, about 15 min on GPU 2, now released.
+- Nothing queued.
+
+## 2026-12-02 ~05:50 PST: §33 (no GPU)
+- Pre-registered in the plan, then computed from the existing §32 snapshot CSV.
+- F1 SUPPORTED: AUC 0.76, p = 0.029 at step 1000.
+- Sensitivity: excluding the one run already switched on gives p = 0.06. Restricting to pre-onset runs at 1500 / 2000 gives AUC 0.95 / 0.92 (p = 0.001 / 0.007).
+- After onset, the recurrent-path retrieval of recruited runs collapses: 16.7% → 2.1%.
+
+## 2026-12-02 ~07:00 PST: GPU rule change, and V8 (§34) built and pilot launched
+- User rule: do not run processes on GPUs that are already occupied.
+  - `run_experiments.py` no longer stacks onto a GPU with other users' processes. Previously it did if one of my jobs was already there.
+  - New `scripts/idle_gpu.sh` returns only fully idle GPUs, for probes.
+  - Earlier chain scripts picked probe GPUs by free memory alone. Not used from now on.
+- V8 code:
+  - `MQARConfig.variant` ∈ {recall, class, shift}. The recall path is verified byte-identical: same val file md5, same training stream.
+  - Unit tests in `tests/test_mqar_variants.py` (3 passed; existing MQAR tests 15 passed).
+  - Validation data in `data/mqar_{class,shift}/`.
+  - The probe is variant-aware and adds `acc_gdn3_off`, the matched-depth control.
+- §34 pre-registered: pilot gate, then ≤ 18 runs. Pilot: 2 runs on one idle GPU.
+
+## 2026-12-02 10:31 PST: V8 pilot result, and shift stage 1 launched
+- Pilot (GPU 3, idle): shift PASS (0.886 at N8), class FAIL (0.099 at N64; learned only at small N).
+- Stage 1: 9 shift runs. The probe of the V8 runs and the re-probe of the 30-run recall arm (adds `acc_gdn3_off`) run only on a fully idle GPU.
+- The re-probe of the recall arm must reproduce the earlier outcomes (12/30). This will be checked.
+
+## 2026-12-02 10:52 PST: V8 stage-1 result (shift)
+- 9 runs rc=0 (each about 5 min). Probes ran on idle GPU 3, which is now released. The recall re-probe reproduces 12/30.
+- W1 recall 12/30 vs shift 1/10, p = 0.082: NOT SUPPORTED, but uninterpretable. Only 3/10 shift runs learned the task by 5k steps; 5 stayed at chance.
+- The one-seed pilot gate was inadequate. Paused for redesign (§34b); user review first.
+- Compute used for V8 so far: 11 short runs plus probes, under 1 GPU-hour.
+
+## 2026-12-02 ~11:15 PST: §34b pre-registered and pilot launched (user: "yeah go for it", option b)
+- 20k steps. Class primary load N32. The recall arm is the §24 R control (10k).
+- Gate: 3/3 seeds learn. Pilot: 6 runs on one idle GPU.
+
+## 2026-12-02 ~12:05 PST: §34b pilot result, both gates FAIL
+- 6 runs × 20k steps on idle GPU 3 (rc=0, about 50 min). The GPU is released.
+- Class at N32: [0.18, 1.00, 0.32]. Shift at N8: [0.50, 0.18, 0.99]. Each needed 3/3 ≥ 0.50, so both FAIL.
+- Stage 1 was not launched and W1b was not tested, as pre-registered. Learning is abrupt, with seed-dependent onset spread from about 5k to more than 20k steps.
+- Compute for V8 in total: 11 runs at 5k, 6 runs at 20k, plus probes; about 2 GPU-hours.
+- Paused for the user's decision.
+
+## 2026-12-03: V8 stopped (user: "stop v8"); cache cleanup; V7 started
+- V8 is closed with claim 17 as it stands. No further V8 runs. Pilot checkpoints are kept.
+- Cleanup (caches only; no checkpoints or results touched):
+  - `uv cache clean`: 6.5 GiB. First checked that no venv symlinks into it; the icl2 venv still imports torch, transformers and fla.
+  - `~/.triton/cache`: 0.7 GB.
+  - `__pycache__` and `.pytest_cache` in both worktrees: 0.1 GB.
+  - The HF cache holds other projects' models and was not touched.
+- V7 (audit of public pretrained hybrids) is pre-registered as §35 before any probing. Downloads started.
+- V7 setup:
+  - Downloaded 6 base checkpoints, about 35 GB, into the HF cache.
+  - Added `pyarrow` to the icl2 venv; it reads the cached wikitext parquet files.
+  - `scripts/v7_audit.py`: one model per call; zeroes mixer outputs with hooks.
+  - `scripts/analyze_v7.py`: the readout for §35. Dry-run on synthetic data; `to_markdown` replaced to avoid a `tabulate` dependency.
+  - `scripts/v7_chain.sh`: wait for a fully idle GPU (headroom and 1-GPU checks, 24 h limit) → smoke test on LFM2 (gate: intact N16 ≥ 0.5) → 6 models → analysis.
+  - Tokenisation checked for all 6 models: prompts are token prefixes, and the longest prompt is 2231 tokens.
+- At launch, all 7 GPUs were occupied by other users, so the chain is waiting.

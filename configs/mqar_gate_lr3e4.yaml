@@ -1,0 +1,4 @@
+# Transformer gate diagnostic (IMPLEMENTATION_PLAN §14): mqar_gate.yaml with a lower peak LR.
+inherit: mqar_gate.yaml
+train:
+  lr: 3.0e-4

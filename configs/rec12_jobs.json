@@ -1,0 +1,65 @@
+[
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 18,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 19,
+  "eval": false
+ }
+]

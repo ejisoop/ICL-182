@@ -1,0 +1,4 @@
+# §30: recurrent mixer = plain DeltaNet (no gate), key width 8; otherwise §22-A
+inherit: base.yaml
+model:
+  recurrent_mixer: deltanet

@@ -1,0 +1,3 @@
+inherit: base.yaml
+model:
+  attn_conv_size: 2

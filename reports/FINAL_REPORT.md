@@ -611,3 +611,31 @@ These are cited as in the proposal:
 - Yang et al. (2025), *Gated Delta Networks*
 - Wang et al. (2025)
 - Daniels et al. (2025)
+
+---
+
+## 15. MQAR follow-up: when does a hybrid's single attention layer get used? (plan §15–§23)
+
+### 15.1 Summary
+On multi-query associative recall (MQAR, 512 keys, 64 values, N = 4–256 pairs, 8 queries), with GDN key width shrunk to 8 so the recurrent memory saturates:
+1. **A plain hybrid (GDN + one middle attention layer) never uses its attention layer.** 0/8 seeds; zeroing the layer's output changes accuracy by ≤ 6 pp, and its attention pattern has no structure. Pre-registered §19: hybrid − pure at N128 = −17.7 pp, 95% CI [−44.4, +9.0] → NO RESCUE.
+2. **With a short causal conv on the attention layer's q/k/v, recruitment becomes an all-or-nothing, seed-dependent event.** 4/8 (§20, 10k steps) and 4/10 (§22-A, 5k steps). Recruited runs reach **100.0% test accuracy at every N up to 256**, and zeroing attention then costs 90–99 pp. Non-recruited runs stay at or below the pure GDN. Because of this bimodality, the pre-registered paired mean in §20 was INCONCLUSIVE (+8.7 pp [−16.7, +34.2]).
+3. **Mechanism: the conv fuses each key-value pair into one token, and attention does one-hop lookup on it.** With conv size 4, every retrieval head (10 heads in 7 runs) puts 81–98% of its attention on offset +2 (';') or +3 (next 'M') from the queried key: the positions whose 4-wide window covers both key and value. **Pre-registered prediction (§23-E):** with conv size 2, the only such position is the value token (+1). Result: both recruited conv-2 runs have exactly one retrieval head, at +1 (mass 0.89, 0.90), and none at +2/+3. **Prediction confirmed.**
+4. **A stronger recurrent path suppresses recruitment.** Recruited vs GDN key width: 8 → 4/10, 16 → 0/10, 32 → 0/10, 64 → 0/10. Pre-registered Cochran–Armitage trend: z = −2.83, one-sided p = 0.0023. This is not simply "the GDN solves it first": at width 16 the GDN alone crosses 90% at N128 later (3.5–4.5k steps) than recruited width-8 runs do (1.5–3.5k), yet none recruit.
+
+![recruitment](../results/recruitment/recruitment.png)
+*(a) Share of runs whose attention layer is recruited (attention-zeroing costs ≥ 20 pp at N128). "conv4 k8" pools §20 (10k steps) and §22-A (5k steps); the others are 5k-step runs except "plain k8" (§19, 10k). (b) §20 test accuracy; thin lines are single seeds. (c) Attended offset of every retrieval head (mass ≥ 0.5 on one offset), by conv size.*
+
+### 15.2 Interpretation
+In this setting, "does one attention layer help a GDN?" has no single answer. The attention layer either becomes an exact, capacity-free retriever or contributes nothing, and which one happens depends on (i) whether it can form a key-value-fused token by itself (the short conv), (ii) the random seed, and (iii) how capable the recurrent layers are. The GDN layers' own short convs do *not* supply the fusion that the attention layer needs (plain: 0/8). That fits the §16 finding that a plain transformer falls into an elimination shortcut on this task, and that the same conv fixes it. For architecture comparisons this means mean-difference tests over a few seeds are the wrong tool: the outcome is a mixture, and the quantity worth estimating is the recruitment probability.
+
+### 15.3 Caveats
+- Small model (d 256, 8 layers), one task, one placement (middle), 5k–10k steps. Recruitment rates at longer training are unknown (§20 seed 4 recruited at about 6k steps, so 5k-step rates are lower bounds).
+- The conv-necessity contrast (plain 0/8 vs conv 4/8, same seeds and data) is exploratory: Fisher one-sided p = 0.038; pooled with §22-A 8/18 vs 0/8, p = 0.052.
+- The dose-response trend rests on width 8 vs all larger widths (4/10 vs 0/30). Width-8 seeds (10–19) differ from width-16/32 seeds (20–29).
+- §22-C/D (training only on N ≥ 64) never left chance, so the "pressure" hypothesis is untested.
+- The offset analysis uses top-1 attention from '->' positions on 128 fresh N = 128 prompts per run. "Retrieval head" = mass ≥ 0.5 on one offset.
+- Process issue: four §20 jobs hit GPU OOM because two schedulers raced; they were rerun (EXPERIMENT_LOG 2026-11-26 04:18).
+
+### 15.4 Files
+Plan §15–§23 in `IMPLEMENTATION_PLAN.md`; log in `EXPERIMENT_LOG.md`. Readouts: `results/mqar_conf_k8/`, `results/mqar_conf_k8_aconv/`, `results/rec/summary.md`, `results/probe/{probe_k8_plain,rec,rec2}.csv`, `results/probe/offsets_E.txt`, figure `results/recruitment/recruitment.png`. Scripts: `scripts/analyze_mqar_conf.py`, `scripts/analyze_rec.py`, `scripts/probe_attention.py`, `scripts/probe_offsets.py`.

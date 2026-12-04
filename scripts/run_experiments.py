@@ -71,12 +71,13 @@ def gpu_table():
 
 
 def choose_gpu(my_jobs_per_gpu: dict, max_gpus: int, jobs_per_gpu: int, min_free_mib: int,
-               my_invisible_per_gpu: dict | None = None):
+               my_invisible_per_gpu: dict | None = None, allowed: set | None = None):
     """Return a GPU index to launch on without exceeding the user's distinct-GPU cap, or None.
 
     user GPUs = GPUs where the user has any process (any project/session) plus GPUs
     holding this scheduler's own jobs (which may not have initialised CUDA yet)."""
     g = gpu_table()
+    ok = (lambda i: True) if not allowed else (lambda i: i in allowed)   # --gpus allowlist
     user_gpus = {i for i, x in g.items() if x["user_procs"] > 0} | {i for i, n in my_jobs_per_gpu.items() if n > 0}
     free = lambda i: g[i]["mem_total"] - g[i]["mem_used"]
     # per-GPU load = all of the user's GPU processes visible there (any queue/session) plus this
@@ -84,12 +85,12 @@ def choose_gpu(my_jobs_per_gpu: dict, max_gpus: int, jobs_per_gpu: int, min_free
     inv = my_invisible_per_gpu or {}
     load = lambda i: g[i]["user_procs"] + inv.get(i, 0)
     # 1) stack onto a GPU the user already uses (does not raise the distinct-GPU count)
-    stack = [i for i in user_gpus if load(i) < jobs_per_gpu and free(i) > min_free_mib
-             and (g[i]["other_procs"] == 0 or i in my_jobs_per_gpu)]
+    stack = [i for i in user_gpus if ok(i) and load(i) < jobs_per_gpu and free(i) > min_free_mib
+             and g[i]["other_procs"] == 0]  # user rule 2026-12-02: never run on a GPU another user occupies
     # 2) a new idle GPU, only if the cap allows
     new = []
     if len(user_gpus) < max_gpus:
-        new = [i for i, x in g.items() if i not in user_gpus and x["other_procs"] == 0
+        new = [i for i, x in g.items() if ok(i) and i not in user_gpus and x["other_procs"] == 0
                and x["mem_used"] < 2000 and x["util"] < 20]
     if new:  # spread first: prefer an idle new GPU while the cap allows it
         return sorted(new, key=lambda i: g[i]["mem_used"])[0], len(user_gpus) + 1
@@ -192,6 +193,7 @@ def main():
     ap.add_argument("--mem-max", default="4G", help="systemd scope MemoryMax per job (~1.5x measured peak)")
     ap.add_argument("--tasks-max", type=int, default=128, help="systemd scope TasksMax per job")
     ap.add_argument("--max-attempts", type=int, default=3)
+    ap.add_argument("--gpus", type=int, nargs="*", help="only launch on these GPU indices (default: any)")
     ap.add_argument("--require-resource-guards", action="store_true",
                     help="require an executable headroom check and working resource scopes")
     ap.add_argument("--measure", action="store_true",
@@ -242,7 +244,7 @@ def main():
                 if not (({pid_} | descendants(pid_)) & vis):
                     invisible[g_] = invisible.get(g_, 0) + 1
             gpu, n_user_gpus = choose_gpu(per_gpu, a.max_gpus, a.jobs_per_gpu, a.min_free_mib,
-                                          invisible)
+                                          invisible, set(a.gpus) if a.gpus else None)
             if gpu is not None:
                 j = jobs.pop(0)
                 run, tag = j["run"], (j["group"], j["arch"], j["seed"])
@@ -263,7 +265,7 @@ def main():
                     ev = {"recall": "evaluate_recall.py", "mqar": "evaluate_mqar.py"}.get(task, "evaluate_models.py")
                     cmd += f" && {cap} {PY} scripts/{ev} --run {run} --raw-dir {j['raw_dir']}"
                 attempts[str(run)] = attempts.get(str(run), 0) + 1
-                env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTHONUNBUFFERED="1",
+                env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), CUDA_DEVICE_ORDER="PCI_BUS_ID", PYTHONUNBUFFERED="1",
                            OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
                            TORCHINDUCTOR_COMPILE_THREADS="1")
                 logf = open(log_dir / f"{run.name}.log", "a")

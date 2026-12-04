@@ -1,0 +1,7 @@
+# §22 recruitment study: short runs, dense validation.
+inherit: ../mqar_sweep_k8.yaml
+model:
+  attn_conv_size: 4
+train:
+  steps: 5000
+  eval_interval: 500

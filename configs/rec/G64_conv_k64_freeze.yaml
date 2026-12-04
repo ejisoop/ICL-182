@@ -1,0 +1,3 @@
+inherit: B_conv_k64.yaml
+train:
+  freeze_gdn_steps: 2000

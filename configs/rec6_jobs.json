@@ -1,0 +1,72 @@
+[
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 18,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/base.yaml",
+  "group": "rec_V5_multi",
+  "arch": "multi_4_6",
+  "seed": 19,
+  "eval": false
+ }
+]

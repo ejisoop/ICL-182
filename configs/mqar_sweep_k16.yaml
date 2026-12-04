@@ -1,0 +1,6 @@
+# §18 step 1: pure GDN capacity sweep, key head width 16 (value width fixed at 64), 5k steps, validation only.
+inherit: mqar_gate.yaml
+model:
+  gdn_head_dim: 16
+train:
+  mqar_abort_at_chance_step: null

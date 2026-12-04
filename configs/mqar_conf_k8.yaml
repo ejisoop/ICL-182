@@ -1,0 +1,4 @@
+# §19: confirmatory pure vs hybrid_middle at GDN key width 8, 10k steps, test eval.
+inherit: mqar_sweep_k8.yaml
+train:
+  steps: 10000

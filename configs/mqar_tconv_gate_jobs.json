@@ -1,0 +1,1 @@
+[{"config": "configs/mqar_tconv_gate.yaml", "group": "mqar_gate_tconv", "arch": "transformer", "seed": 0, "eval": false}]

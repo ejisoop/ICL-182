@@ -1,0 +1,4 @@
+[
+ {"config": "configs/mqar_diag_conv.yaml", "group": "mqar_diag_conv", "arch": "transformer", "seed": 0, "eval": false},
+ {"config": "configs/mqar_diag_n4.yaml", "group": "mqar_diag_n4", "arch": "transformer", "seed": 0, "eval": false}
+]

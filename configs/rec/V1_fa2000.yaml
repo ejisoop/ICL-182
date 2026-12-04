@@ -1,0 +1,5 @@
+# §25 V1: attention mixer frozen for the first 2000 steps
+inherit: base.yaml
+train:
+  freeze_attn_steps: 2000
+  steps: 7000   # attention gets the same 5000 trainable steps as A

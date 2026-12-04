@@ -1,0 +1,16 @@
+[
+ {
+  "config": "configs/rec/V8_class.yaml",
+  "group": "rec_V8_class",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V8_shift.yaml",
+  "group": "rec_V8_shift",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ }
+]

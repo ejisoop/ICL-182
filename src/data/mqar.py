@@ -23,6 +23,7 @@ def encode(text: str) -> list[int]:
 class MQARConfig:
     n_choices: Sequence[int] = (4, 8, 16, 32, 64, 128, 256)
     n_query: int = 8
+    variant: str = "recall"  # §34 V8: "recall" (MQAR) | "class" (few-shot classification) | "shift" (function inference)
 
 
 @dataclass
@@ -44,6 +45,48 @@ def make_prompt(rng: random.Random, n: int, n_query: int) -> MQARPrompt:
     for rank, answer in zip(ranks, answers):
         tokens.extend(("Q", keys[rank], "->", answer, ";"))
     return MQARPrompt(" ".join(tokens), n, answers, ranks)
+
+
+# ---- §34 V8 in-context learning variants. Same token grammar as MQAR ("M key value ;" then "Q key -> answer ;"),
+# so training, scoring and probing are unchanged; only what the context implies about the answer differs.
+N_CLASSES = 64                                   # "class": key c_i belongs to class i % 64 (fixed: learnable in weights)
+CLASS_OF = {key: i % N_CLASSES for i, key in enumerate(COMMANDS)}
+MEMBERS = [[key for i, key in enumerate(COMMANDS) if i % N_CLASSES == c] for c in range(N_CLASSES)]
+SHIFT_KEYS = COMMANDS[:len(VALUES)]              # "shift": key c_x stands for the integer x in Z_64
+
+
+def make_class_prompt(rng: random.Random, n: int, n_query: int) -> MQARPrompt:
+    """n exemplars from n distinct classes, each bound to a random label; each query is a *different*
+    member of a shown class and must get that class's label (never a key seen in the context)."""
+    classes = rng.sample(range(N_CLASSES), n)
+    exemplars = [rng.choice(MEMBERS[c]) for c in classes]
+    labels = rng.choices(VALUES, k=n)
+    tokens = ["<bos>"]
+    for key, label in zip(exemplars, labels):
+        tokens.extend(("M", key, label, ";"))
+    ranks = rng.sample(range(n), min(n_query, n))
+    answers = [labels[r] for r in ranks]
+    for r, answer in zip(ranks, answers):
+        query = rng.choice([k for k in MEMBERS[classes[r]] if k != exemplars[r]])
+        tokens.extend(("Q", query, "->", answer, ";"))
+    return MQARPrompt(" ".join(tokens), n, answers, ranks)
+
+
+def make_shift_prompt(rng: random.Random, n: int, n_query: int) -> MQARPrompt:
+    """Per-prompt rule y = x + b (mod 64) shown by n examples; queries are integers not in the context,
+    so the answer must be inferred from the rule, not looked up."""
+    b = rng.randrange(len(VALUES))
+    xs = rng.sample(range(len(VALUES)), n + n_query)
+    tokens = ["<bos>"]
+    for x in xs[:n]:
+        tokens.extend(("M", SHIFT_KEYS[x], VALUES[(x + b) % len(VALUES)], ";"))
+    answers = [VALUES[(x + b) % len(VALUES)] for x in xs[n:]]
+    for x, answer in zip(xs[n:], answers):
+        tokens.extend(("Q", SHIFT_KEYS[x], "->", answer, ";"))
+    return MQARPrompt(" ".join(tokens), n, answers, [-1] * n_query)
+
+
+MAKERS = {"recall": make_prompt, "class": make_class_prompt, "shift": make_shift_prompt}
 
 
 def solve(text: str) -> list[str]:
@@ -68,7 +111,7 @@ def solve(text: str) -> list[str]:
 
 def sample_training_prompt(seed: int, cfg: MQARConfig) -> MQARPrompt:
     rng = random.Random(seed)
-    return make_prompt(rng, rng.choice(cfg.n_choices), cfg.n_query)
+    return MAKERS[cfg.variant](rng, rng.choice(cfg.n_choices), cfg.n_query)
 
 
 def fixed_set(split: str, cfg: MQARConfig, per_n: int, base_seed: int = 12345) -> list[dict]:
@@ -76,8 +119,9 @@ def fixed_set(split: str, cfg: MQARConfig, per_n: int, base_seed: int = 12345) -
     rows = []
     for n in cfg.n_choices:
         for index in range(per_n):
-            rng = random.Random(case_seed(base_seed, f"mqar-{split}-{n}", index))
-            prompt = make_prompt(rng, n, cfg.n_query)
+            name = f"mqar-{split}-{n}" if cfg.variant == "recall" else f"mqar-{cfg.variant}-{split}-{n}"
+            rng = random.Random(case_seed(base_seed, name, index))
+            prompt = MAKERS[cfg.variant](rng, n, cfg.n_query)
             rows.append({"id": f"{split}-{n}-{index}", "n": n, "text": prompt.text,
                          "answers": prompt.answers, "ranks": prompt.ranks})
     return rows
@@ -98,5 +142,6 @@ class MQARStream:
         return self.length
 
     def __getitem__(self, index):
-        seed = case_seed(self.data_seed, "mqar-train", self.start_index + index)
+        name = "mqar-train" if self.cfg.variant == "recall" else f"mqar-{self.cfg.variant}-train"
+        seed = case_seed(self.data_seed, name, self.start_index + index)
         return encode(sample_training_prompt(seed, self.cfg).text)

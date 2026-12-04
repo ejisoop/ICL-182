@@ -1,0 +1,4 @@
+# §31: plain DeltaNet k8 with o_proj init x0.15 (matches GDN k8 init output RMS)
+inherit: V4_deltanet_k8.yaml
+model:
+  recurrent_out_scale: 0.15

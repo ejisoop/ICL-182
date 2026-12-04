@@ -1,0 +1,5 @@
+inherit: base.yaml
+model:
+  attn_conv_size: 0
+data:
+  n_choices: [64, 128, 256]

@@ -1,0 +1,305 @@
+[
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 18,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 18,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa1000.yaml",
+  "group": "rec_V1_fa1000",
+  "arch": "hybrid_middle",
+  "seed": 19,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_fa2000.yaml",
+  "group": "rec_V1_fa2000",
+  "arch": "hybrid_middle",
+  "seed": 19,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_gdn_off.yaml",
+  "group": "rec_V1_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_gdn_off.yaml",
+  "group": "rec_V1_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_gdn_off.yaml",
+  "group": "rec_V1_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_gdn_off.yaml",
+  "group": "rec_V1_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V1_gdn_off.yaml",
+  "group": "rec_V1_gdn_off",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "data_seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "data_seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "data_seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "data_seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "data_seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "data_seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "data_seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "data_seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "data_seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "data_seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "data_seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "data_seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "data_seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "data_seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "data_seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V2_swap.yaml",
+  "group": "rec_V2_swap",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "data_seed": 15,
+  "eval": false
+ }
+]

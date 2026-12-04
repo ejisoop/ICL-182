@@ -1,0 +1,3 @@
+[
+ {"config": "configs/mqar_gate.yaml", "group": "mqar_gate", "arch": "pure", "seed": 0, "eval": false}
+]

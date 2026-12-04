@@ -1,0 +1,212 @@
+[
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 20,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 20,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 20,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 21,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 21,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 21,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 22,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 22,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 22,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 23,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 23,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 23,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 24,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 24,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 24,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 25,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 25,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 25,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 26,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 26,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 26,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 27,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 27,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 27,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 28,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 28,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 28,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/E_conv2_k8.yaml",
+  "group": "rec_E_conv2_k8",
+  "arch": "hybrid_middle",
+  "seed": 29,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k16.yaml",
+  "group": "rec_F_conv_k16",
+  "arch": "hybrid_middle",
+  "seed": 29,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/F_conv_k32.yaml",
+  "group": "rec_F_conv_k32",
+  "arch": "hybrid_middle",
+  "seed": 29,
+  "eval": false
+ }
+]

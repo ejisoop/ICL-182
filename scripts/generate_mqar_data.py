@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--config", default="configs/mqar.yaml")
     args = parser.parse_args()
     data = load_config(args.config)["data"]
-    config = MQARConfig(data["n_choices"], data["n_query"])
+    config = MQARConfig(data["n_choices"], data["n_query"], data.get("variant", "recall"))
     manifest = {}
     for split in ("val", "test"):
         path = Path(data[f"{split}_file"])

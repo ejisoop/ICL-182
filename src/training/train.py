@@ -128,6 +128,10 @@ def train(config_path: str, arch: str, seed: int, out_dir: str, overrides: dict 
         if "aborted_step" in previous:
             print(f"[skip] {out} was stopped by the chance-loss gate", flush=True)
             return previous
+    if device == "cuda" and not torch.cuda.is_available():
+        # fail fast: a silent CPU fallback runs out of the scheduler's memory cap (EXPERIMENT_LOG Phase 12)
+        raise RuntimeError("CUDA requested but not available (CUDA_VISIBLE_DEVICES="
+                           f"{os.environ.get('CUDA_VISIBLE_DEVICES')!r})")
     dev = torch.device(device if torch.cuda.is_available() else "cpu")
     amp_dtype = getattr(torch, tc["amp_dtype"])
 
@@ -149,6 +153,16 @@ def train(config_path: str, arch: str, seed: int, out_dir: str, overrides: dict 
     model = model.to(dev)
     opt = make_optimizer(model, tc)
     n_params = model.num_params()
+    # §24 intervention: hold the GDN token mixers fixed (no update, no weight decay) for the first N steps
+    freeze_gdn = int(tc.get("freeze_gdn_steps", 0) or 0)
+    gdn_params = [p for b in model.blocks if getattr(b, "kind", None) != "attn" for p in b.mixer.parameters()] \
+        if freeze_gdn else []
+    # §25 mirror intervention: hold the attention mixer fixed for the first N steps
+    freeze_attn = int(tc.get("freeze_attn_steps", 0) or 0)
+    attn_params = [p for b in model.blocks if getattr(b, "kind", None) == "attn" for p in b.mixer.parameters()] \
+        if freeze_attn else []
+    # §26: extra model-only snapshots at these steps (for early-prediction probes)
+    snap_steps = set(int(x) for x in (tc.get("snapshot_steps") or []))
 
     start_step, elapsed_prev = 0, 0.0
     if (out / "latest.pt").exists():
@@ -171,7 +185,7 @@ def train(config_path: str, arch: str, seed: int, out_dir: str, overrides: dict 
     if is_mqar:
         for row in val_rows:
             row["ids"] = mqar.encode(row["text"])
-        stream = mqar.MQARStream(data_seed, mqar.MQARConfig(dc["n_choices"], dc["n_query"]),
+        stream = mqar.MQARStream(data_seed, mqar.MQARConfig(dc["n_choices"], dc["n_query"], dc.get("variant", "recall")),
                                  start_index=start_step * tc["batch_size"],
                                  length=remaining * tc["batch_size"])
     elif is_recall(cfg):   # load-scaling task (IMPLEMENTATION_PLAN section 11)
@@ -212,6 +226,12 @@ def train(config_path: str, arch: str, seed: int, out_dir: str, overrides: dict 
         loss = F.cross_entropy(logits.view(-1, logits.shape[-1]), labels.view(-1), ignore_index=-100)
         opt.zero_grad(set_to_none=True)
         loss.backward()
+        if step < freeze_gdn:
+            for p in gdn_params:
+                p.grad = None
+        if step < freeze_attn:
+            for p in attn_params:
+                p.grad = None
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), tc["grad_clip"])
         opt.step()
         ans_loss = loss.detach()  # MQAR supervises only query answers, including non-final queries.
@@ -249,6 +269,8 @@ def train(config_path: str, arch: str, seed: int, out_dir: str, overrides: dict 
                             {"elapsed": elapsed_prev + time.time() - t0})
             print(f"[gate] stopped at step {step}: answer loss {mean_answer_loss:.4f}", flush=True)
             return meta
+        if step in snap_steps:
+            save_checkpoint(out / f"step{step}.pt", model, None, step, {})
         if step % tc["ckpt_interval"] == 0 or step == tc["steps"]:
             save_checkpoint(out / "latest.pt", model, opt, step,
                             {"elapsed": elapsed_prev + time.time() - t0})

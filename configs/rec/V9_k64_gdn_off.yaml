@@ -1,0 +1,4 @@
+# §29: k64 GDN frozen at init for the whole run (does an untrained wide GDN still block recruitment?)
+inherit: B_conv_k64.yaml
+train:
+  freeze_gdn_steps: 5000

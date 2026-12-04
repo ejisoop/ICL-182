@@ -1,0 +1,7 @@
+# §34 V8: in-context learning variant 'class' of MQAR; otherwise config A (k8 GDN, conv-4 attention at layer 4, 5k steps)
+inherit: base.yaml
+data:
+  variant: class
+  n_choices: [4, 8, 16, 32, 64]
+  val_file: data/mqar_class/val.jsonl
+  test_file: data/mqar_class/test.jsonl

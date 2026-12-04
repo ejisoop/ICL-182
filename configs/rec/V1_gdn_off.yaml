@@ -1,0 +1,4 @@
+# §25 V1 upper bound: GDN mixers frozen at init for the whole run (no competitor)
+inherit: base.yaml
+train:
+  freeze_gdn_steps: 5000

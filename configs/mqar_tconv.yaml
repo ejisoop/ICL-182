@@ -1,0 +1,4 @@
+# §17: transformer control with GDN-style short causal conv (size 4) on attention q/k/v; pilot runs.
+inherit: mqar.yaml
+model:
+  attn_conv_size: 4

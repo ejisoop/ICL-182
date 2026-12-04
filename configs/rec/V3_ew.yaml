@@ -1,0 +1,4 @@
+# §32 V3 clean early warning: identical to A (k8, conv-4, 5k steps) plus early snapshots
+inherit: base.yaml
+train:
+  snapshot_steps: [500, 1000, 1500, 2000, 3000]

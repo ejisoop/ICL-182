@@ -1,0 +1,114 @@
+[
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 10,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 11,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 12,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 13,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 14,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 15,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 16,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015_freeze.yaml",
+  "group": "rec_V10_deltanet_k8_os015_freeze",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ },
+ {
+  "config": "configs/rec/V10_deltanet_k8_os015.yaml",
+  "group": "rec_V10_deltanet_k8_os015",
+  "arch": "hybrid_middle",
+  "seed": 17,
+  "eval": false
+ }
+]

@@ -1,0 +1,3 @@
+inherit: base.yaml
+model:
+  gdn_head_dim: 16

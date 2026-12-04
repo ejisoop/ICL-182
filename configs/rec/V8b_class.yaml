@@ -1,0 +1,4 @@
+# §34b V8 redesign: as V8_class but 20k steps (learnability at 5k was seed-dependent)
+inherit: V8_class.yaml
+train:
+  steps: 20000
